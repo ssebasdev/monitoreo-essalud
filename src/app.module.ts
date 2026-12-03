@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -7,6 +7,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { TelegramService } from './telegram/telegram.service.js';
 import { ConfigModule } from '@nestjs/config';
 import appConfig from './app.config.js';
+import { CustomMiddleware } from './common/middlewares/custom/custom.middleware.js';
 
 @Module({
   imports: [
@@ -27,4 +28,8 @@ import appConfig from './app.config.js';
   controllers: [AppController],
   providers: [AppService, TelegramService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(CustomMiddleware).forRoutes('*');
+  }
+}

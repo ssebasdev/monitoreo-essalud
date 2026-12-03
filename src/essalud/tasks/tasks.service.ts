@@ -14,7 +14,7 @@ export class TasksService {
     ) { }
 
     private readonly logger = new Logger(TasksService.name);
-
+    /*
     @Cron(CronExpression.EVERY_5_MINUTES)
     async handleCronEveryMinute() {
         this.logger.log('Executing cron job every 5 minutes');
@@ -50,7 +50,7 @@ export class TasksService {
             const chats = await this.datasource.query(`SELECT * FROM "pacientes-notificaciones" pn WHERE pn.numeroDocumento = ?;`, [paciente.numeroDocumento]);
 
             for (const consulta of consultas) {
-                const result = await this.essaludService.fetchCita(paciente.accessToken, {
+                const result = await this.essaludService.fetchAppointment(paciente.accessToken, {
                     codCentro: paciente.codCentro,
                     codServicioHosp: consulta.codServicioHosp,
                     codActSubAct: consulta.codActSubAct,
@@ -84,4 +84,5 @@ export class TasksService {
             }
         }
     }
+        */
 }

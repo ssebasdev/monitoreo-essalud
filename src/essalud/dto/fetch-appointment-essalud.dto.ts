@@ -1,6 +1,6 @@
-import { IsEnum, isEnum, IsString, Length } from "class-validator";
+import { IsEnum, IsString, Length } from "class-validator";
 
-export class FetchCitaEssaludDto {
+export class FetchAppointmentEssaludDto {
     @IsString()
     @Length(2, 3)
     codCentro: string;
