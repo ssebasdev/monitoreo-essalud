@@ -5,6 +5,9 @@
 /node_modules
 /build
 
+/web/node_modules
+/web/dist
+
 # TypeScript build cache
 *.tsbuildinfo
 
